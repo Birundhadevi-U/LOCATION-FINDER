@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome & Location</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f3f4f6;
+      padding-top: 80px;
+    }
+    input {
+      padding: 8px;
+      width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 8px 16px;
+      margin-left: 5px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+
+  <h2>Welcome to TECHWORLD</h2>
+  <input type="text" id="name" placeholder="Enter your name" />
+  <button onclick="showWelcome()">Submit</button>
+
+  <p id="welcomeMsg" style="color:green; font-weight:bold;"></p>
+  <p id="location"></p>
+
+  <script>
+    function showWelcome() {
+      const name = document.getElementById("name").value.trim();
+      const msg = document.getElementById("welcomeMsg");
+      const loc = document.getElementById("location");
+
+      if (name === "") {
+        alert("Please enter your name");
+        return;
+      }
+
+      msg.innerHTML = "Welcome to TECHWORLD, " + name + "!";
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            loc.innerHTML = "Your Location:<br>Latitude: " + pos.coords.latitude +
+                            "<br>Longitude: " + pos.coords.longitude;
+          },
+          () => { loc.innerHTML = "Unable to get your location."; }
+        );
+      } else {
+        loc.innerHTML = "Geolocation not supported by this browser.";
+      }
+    }
+  </script>
+
+</body>
+</html>
